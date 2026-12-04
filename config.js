@@ -108,11 +108,7 @@ window.MUNDIALITO_CFG = {
     convocatorias: {
       intro: 'El Mundialito se hace entre muchos. Si querés ser parte, estas son las búsquedas abiertas: completá el formulario y te contactamos.',
       lista: [
-        { id: 'show', abierta: true, tag: 'Artistas y colaboradores', titulo: 'Show inaugural del Mundialito 2027', foto: '/img/historia-portada.jpg',
-          txt: '¿Cantás, bailás, actuás, hacés malabares o tenés alguna otra habilidad artística? Sumate al show de apertura del torneo de fútbol infantil más federal del país.',
-          puntos: ['Cantantes, bailarines, actores y malabaristas', 'Cualquier otra habilidad artística', 'Inauguración del 41.º Mundialito, en enero de 2027'],
-          form: 'https://docs.google.com/forms/d/e/1FAIpQLSd66Zb2W8z-N5g3rv9A5BwcvV23ooaPUiHdb-ETsJ9LcGZBYw/viewform',
-          ig: 'https://www.instagram.com/p/DcOXGDWub4K/' },
+        // 4/12/2026: se sacó la convocatoria al show inaugural (Artistas y colaboradores), a pedido de Franco
         { id: 'feria', abierta: true, tag: 'Emprendedores', titulo: 'Feria de emprendedores en el Mundialito', foto: 'm08',
           txt: 'En el marco del 41.º Mundialito Alianza abrimos la convocatoria para emprendedores que quieran ofrecer sus productos durante los primeros tres días del torneo. Los cupos son limitados.',
           puntos: ['8, 9 y 10 de enero de 2027', 'Club Atlético Alianza, Arteaga, Santa Fe', 'Preinscripciones abiertas'],
