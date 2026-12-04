@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /gestion
+Disallow: /tv
+Disallow: /encuesta
+
+Sitemap: https://mundialitoalianza.com/sitemap.xml
