@@ -1876,6 +1876,31 @@ p,li,figcaption,blockquote,small,dd{text-wrap:pretty}h1,h2,h3,h4,.tn{text-wrap:b
 .sd-cn{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}.sd-cn span{background:#fdf2f3;color:var(--red2);font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:99px}
 .sd-c iframe{width:100%;height:100%;min-height:280px;border:0;display:block}
 @media (max-width:760px){.sd-c{grid-template-columns:1fr}.sd-c iframe{min-height:240px}}
+
+/* ── Revisión visual 4/12/2026 ── */
+/* tarjetas blancas dentro de franjas rojas: el texto heredaba blanco y no se veía (nombre del torneo, campeones) */
+.pc{color:#1d1d1f}
+/* «Bonos para viajar» está sobre fondo claro: la etiqueta y el cierre eran blancos */
+#bonos:not(.band) .bn-tag{color:#c8102e;background:#fdecec;border-color:#f3c4ca;backdrop-filter:none}
+#bonos:not(.band) .bn-cierre{color:#1d1d1f}
+#bonos:not(.band) .bn-cierre svg{stroke:#d7192b}
+/* nota de «El Mundialito en números»: era gris oscuro sobre el rojo */
+.band .nm-pie{color:rgba(255,255,255,.9)!important}
+/* franja «Mundialito Alianza» del pie, de borde a borde */
+.ft3-mq{margin-left:-16px;margin-right:-16px}
+/* links legales del pie sin barras colgando cuando bajan de renglón */
+.ft3-bot nav i{display:none}
+.ft3-bot nav{gap:8px 18px}
+/* menú del celular: se esfuma a la derecha para que se note que se desliza */
+@media (max-width:959px){.pnav{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}}
+/* calendario en compu: si hay uno o dos meses, quedan centrados en vez de pegados a la izquierda */
+@media (min-width:860px){.kc{grid-template-columns:repeat(auto-fit,minmax(340px,440px));justify-content:center}}
+/* textos grises chicos con poco contraste */
+.gt-f dt{color:#74666a}
+.kc-g b{color:#7d7388}
+.tli button:not(.on) span{color:#6e6577}
+.stabs nav a:not(.on){color:#6c6170}
+.fx-tools .seg button:not(.on){color:#625866}
 </style>
 </head>
 <body>
@@ -2138,7 +2163,9 @@ function vLlegar(t){let S=sedesDe(t);if(!S.length)return `<div class="empty">Pro
 const VIUDA_SEL='p,li,figcaption,blockquote,h1,h2,h3,h4,small,dd,.hs-h span,.nw-b p,.pc-b small,.tn,td.tn span';
 function sinViudas(root){if(!root)return;root.querySelectorAll('*').forEach(el=>{if(el.dataset.sv||el.closest('svg,script,style,select,option,textarea,input,.tk'))return;
  let tn=[...el.childNodes].filter(n=>n.nodeType===3&&/\S\s+\S/.test(n.nodeValue));if(!tn.length)return;el.dataset.sv=1;
- let words=el.textContent.trim().split(/\s+/);if(words.length<3)return;let last=tn[tn.length-1],v=last.nodeValue,m=v.match(/^([\s\S]*\S)[ ]+(\S{1,22}\s*)$/);if(m)last.nodeValue=m[1]+'\u00A0'+m[2]})}
+ let words=el.textContent.trim().split(/\s+/);if(words.length<3)return;let last=tn[tn.length-1],v=last.nodeValue,m=v.match(/^([\s\S]*?(\S+))[ ]+(\S{1,22}\s*)$/);
+ /* 4/12: solo si las dos palabras juntas son cortas; si no, en el celular el t\u00EDtulo queda m\u00E1s ancho que la pantalla (\u00ABexperiencia Mundialito\u00BB) */
+ if(m&&m[2].length+m[3].trim().length<=15)last.nodeValue=m[1]+'\u00A0'+m[3]})}
 {const _render=render;render=function(...a){let x=_render.apply(this,a);try{sinViudas(document.getElementById('app'));sinViudas(document.querySelector('footer'))}catch(e){}return x}}
 const zoneName=(f,m)=>m.ph==='Zona'?(f.zones.find(z=>z.id===m.z)?.name||'Zona'):m.ph;
 const ZC=['#d7192b','#4f46e5','#0369a1','#047857','#b45309','#7c3aed','#be185d','#0f766e'];
@@ -2247,7 +2274,7 @@ function vFixture(f,flash){if(!window.__bvT)window.__bvT=setTimeout(bienvenida,9
  let filters=`<div class="flts">${sel('team','Equipo',teams.map(([id])=>[id,dName(f,id)]),st.team)}${sel('field','Cancha',fields.map(x=>[x,x]),st.field)}${sel('time','Horario',times.map(x=>[x,x+' hs']),st.time)}</div>${st.team||st.field||st.time?`<button class="clr" onclick="st.team='';st.field='';st.time='';render()">Quitar filtros</button>`:''}`;
  let mis=misEquipos(st.t);let nc=all.filter(m=>camTxt(m)).length;let top=segBox(mis)+tvBar(T.find(x=>x.id===st.t),f)+(nc?`<div class="cam-bar">${CLK}<div><b>${nc} partido${nc>1?'s':''} con cambio de horario</b><small>Están marcados con «Cambio». Revisá el día, la hora y la cancha antes de salir.</small></div><button onclick="st.onlyCam=!st.onlyCam;render()">${st.onlyCam?'Ver todos':'Ver solo los cambios'}</button></div>`:'')+`<div class="fx-tools"><div class="seg"><button class="${st.mode==='horario'?'on':''}" onclick="st.mode='horario';render()">Por horario</button><button class="${st.mode==='grupo'?'on':''}" onclick="st.mode='grupo';render()">Por grupo</button></div>${nav}${filters}</div>`;
  if(st.team){let sg=sigo(st.t,st.cat,st.team);top+=`<div class="tm-h">${crest(f,st.team,true)}<div><b>${esc(tName(f,st.team))}</b><small>Todos sus partidos del torneo</small></div><div class="seg-b"><button class="sg ${sg?'on':''}" onclick="seguir('${esc(st.team)}')">${sg?'★ Siguiendo':'☆ Seguir'}</button>${sg&&['off','ios'].includes(avisosEstado())?`<button class="sg" onclick="pedirAvisos()">Activar avisos</button>`:''}<button class="sg" onclick="agendar('${esc(st.team)}')">${IC.cal} Agendar</button></div></div>`}
- if(!ms.length)return top+`<div class="empty"><img src="/img/cabeceando.webp" alt="">No hay partidos con esos filtros.</div>`;
+ if(!ms.length)return top+`<div class="empty"><img src="/img/cabeceando.webp" alt="">${all.length?'No hay partidos con esos filtros.':'El fixture de esta categoría todavía no está cargado. Los días y horarios se publican acá apenas estén confirmados.'}</div>`;
  if(st.team){let ds=[...new Set(ms.map(m=>m.d||''))];return top+'<div class="cols">'+ds.map(x=>{let list=ms.filter(m=>(m.d||'')===x);return `<div class="box"><div class="box-h"><span class="zt"><i></i>${x?DAYL[dISO(x).getDay()]+' '+fmtD(x):'Sin fecha'}</span><small>${list.length} partido${list.length>1?'s':''}</small></div>${list.map(m=>row(f,m,flash,true)).join('')}</div>`}).join('')+'</div>'}
  if(st.mode==='grupo'){let keys=[...new Set(ms.map(m=>zoneName(f,m)))];return top+'<div class="cols">'+keys.map(k=>{let list=ms.filter(m=>zoneName(f,m)===k),z=f.zones.find(z=>z.name===k),free=z&&!st.field&&!st.time?z.teams.filter(id=>!list.some(m=>m.h===id||m.a===id)):[];return `<div class="box"><div class="box-h"><span class="zt" style="--zc:${zColor(f,k)}"><i></i>${esc(k)}</span><small>${list.filter(played).length}/${list.length} jugados</small></div>${list.map(m=>row(f,m,flash,false)).join('')}${free.length?`<div class="free">Sin partido este día: ${free.map(id=>`<b>${esc(dName(f,id))}</b>`).join(', ')}</div>`:''}</div>`}).join('')+'</div>'}
  let hs=[...new Set(ms.map(m=>m.t||'A definir'))];return top+'<div class="cols">'+hs.map(h=>{let list=ms.filter(m=>(m.t||'A definir')===h);return `<div class="box"><div class="box-h"><span class="zt"><i></i>${esc(h)}${h!=='A definir'?' hs':''}</span><small>${list.length} partido${list.length>1?'s':''}</small></div>${list.map(m=>row(f,m,flash,true)).join('')}</div>`}).join('')+'</div>'}
@@ -2282,11 +2309,11 @@ function vCups(f){let ko=f.matches.filter(m=>/Copa de|Semifinal|Final|Cuartos|Oc
 
 
 function vTeams(f){let q=st.q.trim().toLowerCase(),zoneOf=id=>f.zones?.find(z=>z.teams.includes(id))?.name||'',list=Object.entries(f.teams||{}).filter(([,x])=>!q||x.n.toLowerCase().includes(q)||String(x.c||'').toLowerCase().includes(q)).sort((a,b)=>a[1].n.localeCompare(b[1].n));
- return `<div class="search"><input id="q" type="search" placeholder="Buscar equipo o ciudad" value="${esc(st.q)}" oninput="st.q=this.value;st._focus=true;render()" autocomplete="off">${SV.lens}</div><div class="h2" style="margin-top:0"><h2><i></i>${list.length} equipos</h2></div><div class="teams">${list.map(([id,x])=>`<div class="tm">${crest(f,id,true)}<b>${esc(x.n)}</b><small>${esc(x.c||'')}</small>${zoneOf(id)?`<span class="z" style="color:${zColor(f,zoneOf(id))}">${esc(zoneOf(id))}</span>`:''}</div>`).join('')}</div>${list.length?'':'<div class="empty">No encontramos equipos con ese nombre.</div>'}`}
+ return `<div class="search"><input id="q" type="search" placeholder="Buscar equipo o ciudad" value="${esc(st.q)}" oninput="st.q=this.value;st._focus=true;render()" autocomplete="off">${SV.lens}</div><div class="h2" style="margin-top:0"><h2><i></i>${list.length} equipos</h2></div><div class="teams">${list.map(([id,x])=>`<div class="tm">${crest(f,id,true)}<b>${esc(x.n)}</b><small>${esc(x.c||'')}</small>${zoneOf(id)?`<span class="z" style="color:${zColor(f,zoneOf(id))}">${esc(zoneOf(id))}</span>`:''}</div>`).join('')}</div>${list.length?'':Object.keys(f.teams||{}).length?'<div class="empty">No encontramos equipos con ese nombre.</div>':'<div class="empty">Todavía no hay equipos cargados en esta categoría. Aparecen acá cuando se arma el fixture.</div>'}`}
 const ORD=['Primeros','Segundos','Terceros','Cuartos','Quintos','Sextos','Séptimos','Octavos'];
 function table(f,rows,{zone=false,q=0}={}){return `<table><thead><tr><th>#</th><th class="tn">Equipo</th>${zone?'<th>Zona</th>':''}<th>Pts</th><th>PJ</th><th class="g">G</th><th class="wide">E</th><th class="p">P</th><th class="wide">GF</th><th class="wide">GC</th><th>DG</th></tr></thead><tbody>${rows.map((x,k)=>`<tr class="${q&&k<q?(k===0?'q1':'q2'):''}"><td class="pos">${k+1}</td><td class="tn"><div>${crest(f,x.id)}<span>${esc(dName(f,x.id))}</span></div></td>${zone?`<td class="zn" style="color:${zColor(f,x.z)}">${esc(String(x.z).replace(/^Zona\s*/i,''))}</td>`:''}<td class="pts">${x.pts}</td><td>${x.pj}</td><td>${x.pg}</td><td class="wide">${x.pe}</td><td>${x.pp}</td><td class="wide">${x.gf}</td><td class="wide">${x.gc}</td><td>${x.gf-x.gc>0?'+':''}${x.gf-x.gc}</td></tr>`).join('')}</tbody></table>`}
 function vPos(f){let seg=`<div class="seg three"><button class="${st.pos==='grupos'?'on':''}" onclick="st.pos='grupos';render()">Por grupo</button><button class="${st.pos==='general'?'on':''}" onclick="st.pos='general';render()">General</button><button class="${st.pos==='puesto'?'on':''}" onclick="st.pos='puesto';render()">Por puesto</button>${f.matches.some(m=>/Copa de/.test(m.ph||''))?`<button class="${st.pos==='copas'?'on':''}" onclick="st.pos='copas';render()">Copas</button>`:''}</div>`;if(st.pos==='copas')return seg.replace('seg three','seg four')+vCups(f);if(f.matches.some(m=>/Copa de/.test(m.ph||'')))seg=seg.replace('seg three','seg four');
- if(!f.zones?.length)return seg+`<div class="empty"><img src="/img/pisando.webp" alt="">Esta categoría se juega por eliminación directa: no tiene tabla de posiciones.</div>`;
+ if(!f.zones?.length)return seg+`<div class="empty"><img src="/img/pisando.webp" alt="">${f.matches.length?'Esta categoría se juega por eliminación directa: no tiene tabla de posiciones.':'Las posiciones aparecen cuando se arma el fixture de esta categoría.'}</div>`;
  let tabs=f.zones.map(z=>({z,rows:standings(f,z)})),q=f.format==='zonas'?f.perZone:0;
  if(st.pos==='general'){let all=tabs.flatMap(x=>x.rows).sort(cmp(f));return seg+`<div class="box"><div class="box-h"><span class="zt"><i></i>Tabla general</span><small>${all.length} equipos</small></div>${table(f,all,{zone:true})}</div><p class="upd">Todos los equipos de todas las zonas, ordenados por puntos, diferencia de gol y goles a favor.</p>`}
  if(st.pos==='puesto'){let max=Math.max(...tabs.map(x=>x.rows.length));return seg+'<div class="cols">'+Array.from({length:max},(_,k)=>{let rows=tabs.map(x=>x.rows[k]).filter(Boolean).sort(cmp(f));return `<div class="box"><div class="box-h"><span class="zt" style="--zc:${['#10b981','#f59e0b','#0ea5e9','#8b5cf6','#ec4899','#64748b'][k%6]}"><i></i>${ORD[k]||(k+1)+'.º'} de grupo</span><small>${rows.length} equipos</small></div>${table(f,rows,{zone:true})}</div>`}).join('')+`</div><p class="upd">Compara a los equipos que terminaron en el mismo puesto de cada zona.</p>`}
