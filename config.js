@@ -87,7 +87,7 @@ window.MUNDIALITO_CFG = {
       franja: ['h1988-08','s01','p02','r01','m07','h2012-05','e02','s03','r05','h1990-09','m10','e06','s04','h1991-15','p05','r06','e12','h1993-07','s10','m11','r09','h1994-08','e17','s11','p03','h2000-02','r11','e18','s12','h2004-02','d02','r13','m12','h2016-05','p08','s14','r15','h2018-20','e08','s16','p06','h2020-36','r10','e11','s05','h2020-44','r12','s09','h1989-12','r16','h1992-14','h1988-12','h2013-02']
     },
     // Logos de los clubes que ya jugaron (archivos en /img/clubes/<nombre>.webp, sin repetidos). La franja "Clubes participantes" los muestra en dos filas.
-    logosClubes: ['12-de-octubre','25-de-mayo','a-c-d-y-s-san-benito','academia-elite-sports','acefic','adelia-maria','adiur','alice','almirante-agrario','alumni','alvear-futbol-club','amigos-f.-c.','argenper','azcuenaga-sur','bancario','banda-norte','belgrano-coronel-moldes','bermudez-fc','bolivia-2022','bronson-f-c','c-r-union-y-cultura','c.-f.-a.-r.','centro-el-potrero','charruas-femenino','club-alianza','club-alumni','club-america','club-atletico-alba-argentina','club-atletico-alianza','club-atletico-belgrano','club-atletico-selva','club-atletico-union-casildense','club-atletico-villa-mitre','club-sportivo-almafuerte','defensores-de-centro','defensores','deportivo-argentino','deportivo-ibarlucea','deportivo-municipal','diego-griffa','el-fachinal','escuela-de-fútbol-nahuel-carballo','escuela-el-potrero','escuela-esperanza-juvenil','escuela-lion-s','escuela-surbar','escuelita-el-reju','escuelita-pereyra-f.-c.','esperanza','estrella-de-rosario','estrella','estudiantes-de-levalle','everton','ferro-carril-oeste','flamengo-arroyo-seco','form.-independiente','fortaleza','furia-fc','gimnasia-y-esgrima','guardianes-de-la-corona','huracan-casilda-club','independiente-de-ranqueles','jockey-club','la-16-a','la-16','la-consolata','la-mano-de-dios','la-scaloneta','las-higueras','leones-dorado','leones','libertad','los-amigos-de-guille','los-andes-villa-ramallo','los-diablitos-de-chabas','los-halcones','los-pibes-del-barrio','los-pibes','los-toros','nacho-corbalan','napoli-soccer','newells-victoria','newells','nueva-union','pipo-spinetta','psm','real-vgg','rejunte','river','rojinegro-88','rompe-redes','rosario-central','rosario-sur','sampacho','san-lorenzo','san-martin','san-nicolas','santa-catalina','selectivo-aya','selectivo-las-garzas','selectivo-sifa','semillero','semillitas','sport-club-canadense','sportivo-victoria','sportsman-roldan','talleres','teo-fc','tiki-tiki','tirando-paredes','toritos','trinche-fc','union-cruz-alta','union-futbolera','velez','zona-norte'],
+    logosClubes: ['12-de-octubre','25-de-mayo','a-c-d-y-s-san-benito','academia-elite-sports','acefic','adelia-maria','adiur','alianza-sports','alice','almirante-agrario','alumni','alvear-futbol-club','amigos-f.-c.','aprendices-casildenses','argenper','azcuenaga-sur','bancario','banda-norte','barraca','belgrano-coronel-moldes','belgrano-sancti-spiritu','bermudez-fc','boca-serodino','bolivia-2022','bronson-f-c','c-r-union-y-cultura','c.-f.-a.-r.','ceferino-ritta','centenario-venado-tuerto','centro-el-potrero','charruas-femenino','club-alianza','club-alumni','club-america','club-atletico-alba-argentina','club-atletico-alianza','club-atletico-belgrano','club-atletico-selva','club-atletico-union-casildense','club-atletico-villa-mitre','club-sportivo-almafuerte','defensores','defensores-de-centro','deportivo-argentino','deportivo-ibarlucea','deportivo-municipal','diego-griffa','el-fachinal','escuela-de-fútbol-nahuel-carballo','escuela-el-potrero','escuela-esperanza-juvenil','escuela-lion-s','escuela-rosario-argentino','escuela-surbar','escuelita-el-reju','escuelita-pereyra-f.-c.','esperanza','estrella','estrella-de-rosario','estudiantes-de-levalle','everton','ferro-carril-oeste','flamengo-arroyo-seco','form.-independiente','fortaleza','furia-fc','gimnasia-y-esgrima','guardianes-de-la-corona','huracan-casilda-club','independiente-de-ranqueles','jockey-club','la-16','la-16-a','la-consolata','la-mano-de-dios','la-scaloneta','lanus','las-higueras','leones','leones-dorado','libertad','los-amigos-de-guille','los-andes-villa-ramallo','los-diablitos','los-diablitos-de-chabas','los-halcones','los-pibes','los-pibes-del-barrio','los-toros','mitre-perez','nacho-corbalan','napoli-soccer','newbery-everton','newells','newells-victoria','nob-canada-de-gomez','nueva-union','pena-social-deportiva','penarol-elortondo','pipo-spinetta','provincial-salto-grande','psm','real-vgg','rejunte','river','river-plate-inriville','rojinegro-88','rompe-redes','rosario-central','rosario-sur','sacachispas','sampacho','san-lorenzo','san-martin','san-nicolas','santa-catalina','selectivo-aya','selectivo-las-garzas','selectivo-sifa','semillero','semillero-fc','semillitas','sport-club-canadense','sportivo-isla-verde','sportivo-victoria','sportsman-carmelense','sportsman-roldan','talleres','teo-fc','tiki-tiki','tirando-paredes','toritos','trinche-fc','union-cruz-alta','union-futbolera','velez','zona-norte'],
     // 4. El Circuito Mundialito: las propuestas (la de "ancho: true" ocupa todo el ancho)
     circuito: {
       titulo: 'Una misma pasión, nuevas experiencias',
@@ -106,14 +106,48 @@ window.MUNDIALITO_CFG = {
     },
     // Página Sumate: búsquedas de trabajo y colaboración. "abierta: false" la muestra como cerrada.
     convocatorias: {
-      intro: 'El Mundialito se hace entre muchos. Si querés ser parte, estas son las búsquedas abiertas: completá el formulario y te contactamos.',
+      intro: 'El Mundialito se hace entre muchos. Si querés ser parte, estas son las convocatorias abiertas: anotate y te contactamos.',
       lista: [
         // 4/12/2026: se sacó la convocatoria al show inaugural (Artistas y colaboradores), a pedido de Franco
+        // 14/12/2026: Reina del Mundialito (posteo del 26/11). collage = fotos viejas de reinas [archivo, año]; wa = se inscribe por WhatsApp con ese mensaje
+        { id: 'reina', abierta: true, tag: 'Reina del Mundialito', titulo: '¡Vuelve la Reina del Mundialito!',
+          collage: [['/img/reina/1994.webp', '1994'], ['/img/reina/2004.webp', '2004'], null, ['/img/reina/2013.webp', '2013'], ['/img/reina/2020.webp', '2020']],
+          txt: 'En 2020 vivimos por última vez la elección de la Reina del Mundialito y en la edición 2027 vuelve esta hermosa tradición: regresa la elección de la Reina Provincial del Fútbol Infantil. ¿Te gustaría ser la próxima representante de esta gran fiesta del fútbol infantil?',
+          puntos: ['Sábado 9 de enero de 2027', 'Fan Fest del Mundialito, Arteaga', 'Inscripciones y consultas al 3467 444037'],
+          wa: '¡Hola! Quiero inscribirme en la elección de la Reina del Mundialito 2027.',
+          ig: 'https://www.instagram.com/p/DgN3fOiSfx0/' },
         { id: 'feria', abierta: true, tag: 'Emprendedores', titulo: 'Feria de emprendedores en el Mundialito', foto: 'm08',
           txt: 'En el marco del 41.º Mundialito Alianza abrimos la convocatoria para emprendedores que quieran ofrecer sus productos durante los primeros tres días del torneo. Los cupos son limitados.',
           puntos: ['8, 9 y 10 de enero de 2027', 'Club Atlético Alianza, Arteaga, Santa Fe', 'Preinscripciones abiertas'],
           form: 'https://docs.google.com/forms/d/e/1FAIpQLSdOs_kruj-ZcGL-QbgRYU3UDOPJHvw-DbvD6Bmd3zrqGItn3Q/viewform',
           ig: 'https://www.instagram.com/p/De2boFqS3-R/', consultas: true }
+      ]
+    },
+    // 14/12/2026: mapa de sedes del 41.º Mundialito (portada y página del torneo). Datos de CRM/contenido/subsedes-2027.md y del reel de subsedes.
+    // lat/lon (14/12/2026, de OpenStreetMap): la sede del club cuando está cargada en OSM (Belgrano, Huracán, Damfield, Complejo Deportivo, Nueva Unión,
+    // Sarmiento, Regatas, Cañadense, Casildense); si no, el centro de la localidad. Al tocar un club se abre Google Maps con «nombre, ciudad, provincia».
+    // lado = de qué lado va el nombre en el mapa (d derecha, i izquierda, b abajo, a arriba). Sin teléfonos de las subsedes.
+    subsedes: {
+      torneo: '41mundialitoalianz26',
+      titulo: 'Las sedes del Mundialito',
+      txt: 'Del 8 al 17 de enero de 2027 el Mundialito se juega en Alianza, la sede principal en Arteaga, y en 15 subsedes de Santa Fe, Córdoba y Buenos Aires. Buscá la más cercana y tocala para ver cómo llegar.',
+      lista: [
+        { id: 'alianza', nom: 'Club Atlético Alianza', ciudad: 'Arteaga', prov: 'Santa Fe', lat: -33.08992, lon: -61.79220, principal: true, lado: 'i', cats: ['2012', '2014', '2015', '2016', '2017', '2018'] },
+        { id: 'fuentes', nom: 'Club Social Alianza Deportiva', ciudad: 'Fuentes', prov: 'Santa Fe', lat: -33.17295, lon: -61.07736, lado: 'd', cats: ['2012', '2014', '2017', '2018'] },
+        { id: 'belgrano', nom: 'Club Atlético Belgrano', ciudad: 'Serodino', prov: 'Santa Fe', lat: -32.61096, lon: -60.95678, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'centenario', nom: 'Centenario M. S. D. y B.', ciudad: 'San José de la Esquina', prov: 'Santa Fe', lat: -33.11222, lon: -61.70266, lado: 'b', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'huracan', nom: 'Club Atlético Huracán', ciudad: 'Chabás', prov: 'Santa Fe', lat: -33.24250, lon: -61.35938, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'damfield', nom: 'Estancia Damfield', ciudad: 'Funes', prov: 'Santa Fe', lat: -32.94983, lon: -60.81945, lado: 'i', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'complejo', nom: 'Complejo Deportivo', ciudad: 'Justiniano Posse', prov: 'Córdoba', lat: -32.87958, lon: -62.68748, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'federacion', nom: 'Club Atlético Federación', ciudad: 'Los Quirquinchos', prov: 'Santa Fe', lat: -33.37912, lon: -61.71211, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'mitre', nom: 'Club Atlético y Biblioteca Mitre', ciudad: 'General Baldissera', eti: 'Gral. Baldissera', prov: 'Córdoba', lat: -33.12208, lon: -62.30274, lado: 'i', cats: ['2012', '2014', '2017', '2018'] },
+        { id: 'nueva-union', nom: 'Club Social y Deportivo Nueva Unión', ciudad: 'Pérez', prov: 'Santa Fe', lat: -32.99314, lon: -60.77354, lado: 'd', cats: ['2012', '2014', '2017', '2018'] },
+        { id: 'sarmiento', nom: 'Club Atlético A. B. y M. Sarmiento', ciudad: 'Leones', prov: 'Córdoba', lat: -32.66131, lon: -62.29110, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'regatas', nom: 'Club de Regatas San Nicolás', ciudad: 'San Nicolás de los Arroyos', eti: 'San Nicolás', prov: 'Buenos Aires', lat: -33.32686, lon: -60.21449, lado: 'b', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'canadense', nom: 'Sport Club Cañadense', ciudad: 'Cañada de Gómez', prov: 'Santa Fe', lat: -32.81009, lon: -61.39922, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'casildense', nom: 'Club Atlético Unión Casildense', ciudad: 'Casilda', prov: 'Santa Fe', lat: -33.03404, lon: -61.16715, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'murphy', nom: 'Club Recreativo Unión y Cultura', ciudad: 'Murphy', prov: 'Santa Fe', lat: -33.64236, lon: -61.85844, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'arroyo-seco', nom: 'Club Atlético Unión Arroyo Seco', ciudad: 'Arroyo Seco', prov: 'Santa Fe', lat: -33.15461, lon: -60.50822, lado: 'd', cats: ['2014', '2017', '2018'] }
       ]
     },
     // Página Torneos: "Conocé cada torneo" (pestañas, una por propuesta). ficha = [ícono, título, texto]
@@ -171,6 +205,7 @@ window.MUNDIALITO_CFG = {
       titulo: 'Pasaron por el Mundialito',
       txt: 'Antes de llegar a la Selección y a las grandes ligas, jugaron en Arteaga.',
       lista: [
+        { n: 'Lionel Messi', d: "Newell's Old Boys · Categoría 87", f: '/img/j/j07.jpg' },
         { n: 'Javier Mascherano', d: 'Defensores de Barrio Vila · Categoría 84', f: '/img/j/j05.jpg' },
         { n: 'Lucas Biglia', d: 'Argentinos Juniors · Categoría 86', f: '/img/j/j03.jpg' },
         { n: 'Javier Saviola', d: '', f: '/img/j/j02.jpg' },
