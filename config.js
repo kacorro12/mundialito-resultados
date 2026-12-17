@@ -49,7 +49,9 @@ window.MUNDIALITO_CFG = {
     historiaBreve: {
       titulo: 'Desde 1987, una historia que nos une',
       txt: 'En el corazón de Santa Fe, en una pequeña localidad llamada Arteaga, nació una idea que se convertiría en una de las tradiciones más importantes del fútbol infantil argentino. En enero de 1987 se jugó la primera edición: doce delegaciones y más de 5.000 personas en la inauguración.',
-      fotos: ['h1987-01','h1994-02','h2000-14','m06']
+      fotos: ['h1987-01','h1994-02','h2000-14','m06'],
+      // Datos destacados debajo del texto (17/12/2026): salen del mismo texto y de la línea de tiempo
+      datos: [['1987', 'primera edición'], ['12', 'delegaciones en la primera'], ['+5.000', 'personas en la inauguración']]
     },
     // Calendario: torneos que todavía no están cargados en el sistema
     calendarioExtra: [
@@ -96,7 +98,7 @@ window.MUNDIALITO_CFG = {
       propuestas: [
         { id: 'pm', nombre: 'Premundialitos', sub: 'El camino hacia enero', cuando: 'Durante todo el año', logo: '/logo.webp', fondo: '#fff', foto: 's01',
           txt: 'Torneos durante todo el año en distintas ciudades del país, con el mismo espíritu del Mundialito. Llevamos nuestro sello a nuevas sedes, volvemos a las que nos recibieron con los brazos abiertos y damos la chance de clasificar gratis al torneo de enero.' },
-        { id: 'en', nombre: 'Encuentros', sub: 'Para los más chiquitos', cuando: 'Durante el año', logo: '/img/nenito.webp', fondo: '#fff', foto: 'e16',
+        { id: 'en', nombre: 'Encuentros', sub: 'Para los más chiquitos', cuando: 'Durante el año', logo: '/img/logo-encuentros.svg', fondo: '#fff', foto: 'e16',
           txt: 'Un fin de semana en familia para las categorías más chicas, las que todavía no juegan en enero. Porque en el Mundialito pensamos en todos: cada categoría tiene su lugar durante el año.' },
         { id: 'ju', nombre: 'Torneo Juvenil de Clubes', sub: 'Para seguir siendo parte', cuando: 'Noviembre', logo: '/img/logo-juvenil.webp', fondo: '#fff', foto: '/img/juvenil-portada.jpg',
           txt: 'Un torneo internacional pensado para clubes, en Sub 17 y Sub 15, masculino y femenino. Reúne a instituciones de casi todas las provincias y a delegaciones de Bolivia y Estados Unidos.' },
@@ -200,18 +202,20 @@ window.MUNDIALITO_CFG = {
       { ic: 'heart', t: 'Mucho más que fútbol', d: 'Un viaje, una amistad, un gol, una experiencia compartida. El Mundialito es ese lugar donde chicos, familias y entrenadores construyen recuerdos que perduran mucho después del último partido.' },
       { ic: 'shield', t: 'Una experiencia pensada para vos', d: 'Detrás de cada torneo hay un equipo comprometido con la organización, la planificación deportiva y el acompañamiento a las delegaciones. Trabajamos para que cada club pueda concentrarse en lo más importante: vivir y disfrutar el fútbol.' }
     ],
-    // Futbolistas profesionales que jugaron el Mundialito (placas en img/j)
+    // Futbolistas profesionales que jugaron el Mundialito.
+    // 17/12/2026: fotos limpias, sin nombre ni sello quemados (herramientas\web-futbolistas\limpias.py); el texto va solo en la tarjeta.
+    // De Saviola y Demichelis no hay club ni categoría registrados: si se confirman, reemplazar «Jugó el Mundialito de chico».
     futbolistas: {
       titulo: 'Pasaron por el Mundialito',
       txt: 'Antes de llegar a la Selección y a las grandes ligas, jugaron en Arteaga.',
       lista: [
-        { n: 'Lionel Messi', d: "Newell's Old Boys · Categoría 87", f: '/img/j/j07.jpg' },
-        { n: 'Javier Mascherano', d: 'Defensores de Barrio Vila · Categoría 84', f: '/img/j/j05.jpg' },
-        { n: 'Lucas Biglia', d: 'Argentinos Juniors · Categoría 86', f: '/img/j/j03.jpg' },
-        { n: 'Javier Saviola', d: '', f: '/img/j/j02.jpg' },
-        { n: 'Martín Demichelis', d: '', f: '/img/j/j04.jpg' },
-        { n: 'Nicolás Pareja', d: 'Argentinos Juniors · Categoría 84', f: '/img/j/j06.jpg' },
-        { n: 'Fatura Broun', d: 'Rosario Central · Categoría 86', f: '/img/j/j01.jpg' }
+        { n: 'Lionel Messi', d: "Newell's Old Boys · Categoría 87", f: '/img/j/messi.webp' },
+        { n: 'Javier Mascherano', d: 'Defensores de Barrio Vila · Categoría 84', f: '/img/j/mascherano.webp' },
+        { n: 'Lucas Biglia', d: 'Argentinos Juniors · Categoría 86', f: '/img/j/biglia.webp' },
+        { n: 'Javier Saviola', d: 'Jugó el Mundialito de chico', f: '/img/j/saviola.webp' },
+        { n: 'Martín Demichelis', d: 'Jugó el Mundialito de chico', f: '/img/j/demichelis.webp' },
+        { n: 'Nicolás Pareja', d: 'Argentinos Juniors · Categoría 84', f: '/img/j/pareja.webp' },
+        { n: 'Fatura Broun', d: 'Rosario Central · Categoría 86', f: '/img/j/broun.webp' }
       ]
     },
     // Bonos: cómo funcionan (sección propia en Torneos)
