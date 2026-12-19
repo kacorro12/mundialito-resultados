@@ -128,6 +128,7 @@ window.MUNDIALITO_CFG = {
     // 14/12/2026: mapa de sedes del 41.º Mundialito (portada y página del torneo). Datos de CRM/contenido/subsedes-2027.md y del reel de subsedes.
     // lat/lon (14/12/2026, de OpenStreetMap): la sede del club cuando está cargada en OSM (Belgrano, Huracán, Damfield, Complejo Deportivo, Nueva Unión,
     // Sarmiento, Regatas, Cañadense, Casildense); si no, el centro de la localidad. Al tocar un club se abre Google Maps con «nombre, ciudad, provincia».
+    // gm y gmId (19/12/2026, opcionales): lugar exacto en Google Maps, cuando el predio no está en el club. Murphy: López y Alberdi (lo pasó Franco).
     // lado = de qué lado va el nombre en el mapa (d derecha, i izquierda, b abajo, a arriba). Sin teléfonos de las subsedes.
     subsedes: {
       torneo: '41mundialitoalianz26',
@@ -148,7 +149,7 @@ window.MUNDIALITO_CFG = {
         { id: 'regatas', nom: 'Club de Regatas San Nicolás', ciudad: 'San Nicolás de los Arroyos', eti: 'San Nicolás', prov: 'Buenos Aires', lat: -33.32686, lon: -60.21449, lado: 'b', cats: ['2012', '2014', '2015', '2017', '2018'] },
         { id: 'canadense', nom: 'Sport Club Cañadense', ciudad: 'Cañada de Gómez', prov: 'Santa Fe', lat: -32.81009, lon: -61.39922, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
         { id: 'casildense', nom: 'Club Atlético Unión Casildense', ciudad: 'Casilda', prov: 'Santa Fe', lat: -33.03404, lon: -61.16715, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
-        { id: 'murphy', nom: 'Club Recreativo Unión y Cultura', ciudad: 'Murphy', prov: 'Santa Fe', lat: -33.64236, lon: -61.85844, lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
+        { id: 'murphy', nom: 'Club Recreativo Unión y Cultura', ciudad: 'Murphy', prov: 'Santa Fe', lat: -33.63886, lon: -61.85634, gm: 'Estadio de Fútbol Ángel Carrica C.R.U. y C., Murphy, Santa Fe', gmId: 'ChIJg-_BKABpyJURKwxdrXGCc6I', lado: 'd', cats: ['2012', '2014', '2015', '2017', '2018'] },
         { id: 'arroyo-seco', nom: 'Club Atlético Unión Arroyo Seco', ciudad: 'Arroyo Seco', prov: 'Santa Fe', lat: -33.15461, lon: -60.50822, lado: 'd', cats: ['2014', '2017', '2018'] }
       ]
     },
