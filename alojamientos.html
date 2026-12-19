@@ -2088,7 +2088,7 @@ body.home:not(.scrolled) .top{background:linear-gradient(180deg,rgba(10,0,2,.62)
 
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/config.js?v=20261219a"></script>
+<script src="/config.js?v=20261219b"></script>
 <script>
 // ── Web pública del Mundialito: solo lectura, se actualiza en vivo desde el SGI ──
 const CFG=window.MUNDIALITO_CFG,sb=supabase.createClient(CFG.url,CFG.key);
@@ -2192,7 +2192,7 @@ const esSB=t=>!!(S.subsedes&&t&&t.id===S.subsedes.torneo);
 // El mapa es real (Leaflet + calles de OpenStreetMap, en gris por CSS): cada punto va en las coordenadas de su localidad.
 // Leaflet se carga recién cuando el mapa está por verse; el mapa armado se guarda y se reusa en cada redibujo.
 function smDatos(){let SB=S.subsedes;if(!SB||!SB.lista)return [];let la=SB.lista.map(s=>s.lat),lo=SB.lista.map(s=>s.lon),a0=Math.min(...la),a1=Math.max(...la),o0=Math.min(...lo),o1=Math.max(...lo);
- return SB.lista.map(s=>({...s,x:(s.lon-o0)/(o1-o0)*100,y:(a1-s.lat)/(a1-a0)*100,u:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.nom,s.ciudad,s.prov].join(', ')),e:'/img/sedes/'+s.id+'.webp'}))}
+ return SB.lista.map(s=>({...s,x:(s.lon-o0)/(o1-o0)*100,y:(a1-s.lat)/(a1-a0)*100,u:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.gm||[s.nom,s.ciudad,s.prov].join(', '))+(s.gmId?'&query_place_id='+s.gmId:''),e:'/img/sedes/'+s.id+'.webp'}))}
 const smCard=s=>`<span class="smc${s.y<28?' ab':''}${s.x<20?' iz':s.x>80?' de':''}"><img src="${s.e}" alt=""><span><small>${s.principal?'Sede principal':'Subsede'}</small><b>${esc(s.nom)}</b><em>${esc(s.ciudad)}, ${esc(s.prov)}</em><i>Categorías ${s.cats.join(' · ')}</i><u>Cómo llegar ${IC.arrow}</u></span></span>`,
  smPin=(s,k)=>`<span class="smp l-${s.lado||'d'}${s.principal?' pr':''}" data-sd="${s.id}" style="--d:${(k*.37%2.4).toFixed(2)}s"><i class="smd">${s.principal?'<img src="/logo.webp" alt="">':''}</i><span class="sml">${esc(s.eti||s.ciudad)}</span>${smCard(s)}</span>`;
 function smLoad(cb){if(window.L&&window.L.map)return cb();if(window.__smQ)return window.__smQ.push(cb);window.__smQ=[cb];
